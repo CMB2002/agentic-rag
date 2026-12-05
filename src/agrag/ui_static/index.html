@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic RAG Console</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">⬡</span>
+      <div>
+        <h1>Agentic RAG Console</h1>
+        <p class="subtitle">LangGraph agents · hybrid BM25 + dense retrieval · MMR · self-critique</p>
+      </div>
+    </div>
+    <div class="status" id="status" aria-live="polite"><span class="pill">Loading models…</span></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Console sections">
+    <button role="tab" id="tab-ask" aria-controls="panel-ask" aria-selected="true">Ask</button>
+    <button role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1">Compare pipelines</button>
+    <button role="tab" id="tab-eval" aria-controls="panel-eval" aria-selected="false" tabindex="-1">Evaluation</button>
+    <button role="tab" id="tab-docs" aria-controls="panel-docs" aria-selected="false" tabindex="-1">Knowledge base</button>
+  </nav>
+
+  <main class="container">
+    <!-- Ask -->
+    <section role="tabpanel" id="panel-ask" aria-labelledby="tab-ask">
+      <div class="card">
+        <form id="ask-form">
+          <label for="question" class="label">Question</label>
+          <div class="row">
+            <input id="question" class="grow" maxlength="500" autocomplete="off" required
+                   placeholder="Who leads the team that owns the Risk Engine?">
+            <button type="submit" class="btn btn-primary">Ask agents</button>
+          </div>
+          <div class="chips" id="examples" aria-label="Example questions"></div>
+          <fieldset class="toggles">
+            <legend class="label">Pipeline (turn components off to see what each one contributes)</legend>
+            <div class="segmented" role="radiogroup" aria-label="Retrieval mode">
+              <label><input type="radio" name="mode" value="bm25"> BM25</label>
+              <label><input type="radio" name="mode" value="dense"> Dense</label>
+              <label><input type="radio" name="mode" value="hybrid" checked> Hybrid</label>
+            </div>
+            <label class="check"><input type="checkbox" id="opt-mmr" checked> MMR re-ranking</label>
+            <label class="check"><input type="checkbox" id="opt-router" checked> Router + multi-hop bridge</label>
+            <label class="check"><input type="checkbox" id="opt-critic" checked> Critic loop</label>
+          </fieldset>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="row between">
+          <h2>Agent graph</h2>
+          <span class="hint" id="graph-legend">Highlighted nodes ran for this question</span>
+        </div>
+        <ol class="flow" id="flow" aria-label="Agent graph"></ol>
+      </div>
+
+      <div id="ask-result" aria-live="polite"></div>
+    </section>
+
+    <!-- Compare -->
+    <section role="tabpanel" id="panel-compare" aria-labelledby="tab-compare" hidden>
+      <div class="card">
+        <h2>Compare pipelines</h2>
+        <p class="hint">Runs one question through every rung of the ablation ladder, from plain BM25 up to the full agentic pipeline.</p>
+        <form id="compare-form" class="row">
+          <input id="compare-question" class="grow" maxlength="500" required
+                 aria-label="Question to compare" value="Which pager rotation covers the team that owns the Auth Service?">
+          <button type="submit" class="btn btn-primary">Compare</button>
+        </form>
+      </div>
+      <div id="compare-result" aria-live="polite"></div>
+    </section>
+
+    <!-- Evaluation -->
+    <section role="tabpanel" id="panel-eval" aria-labelledby="tab-eval" hidden>
+      <div class="card">
+        <div class="row between">
+          <div>
+            <h2>Evaluation</h2>
+            <p class="hint">40 labelled questions (lexical, paraphrase, error codes, multi-hop) × 6 pipelines. Metrics are document-level.</p>
+          </div>
+          <button type="button" id="eval-btn" class="btn btn-primary">Run evaluation</button>
+        </div>
+      </div>
+      <div id="eval-result" aria-live="polite"></div>
+    </section>
+
+    <!-- Docs -->
+    <section role="tabpanel" id="panel-docs" aria-labelledby="tab-docs" hidden>
+      <div class="docs-layout">
+        <nav class="card doc-list" aria-label="Documents"><ul id="doc-list"></ul></nav>
+        <article class="card" id="doc-view"><p class="hint">Select a document.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js" type="module"></script>
+</body>
+</html>

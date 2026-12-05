@@ -1,0 +1,40 @@
+{"id": "q01", "kind": "lexical", "question": "What is the p99 latency SLO for the Risk Engine?", "relevant": ["services/risk-engine"], "facts": ["120 ms"]}
+{"id": "q02", "kind": "code", "question": "What does PG-409 mean?", "relevant": ["services/payments-gateway"], "facts": ["duplicate"]}
+{"id": "q03", "kind": "code", "question": "What does error INV-409 indicate?", "relevant": ["services/inventory-service"], "facts": ["oversell"]}
+{"id": "q04", "kind": "code", "question": "When does checkout return CHK-504?", "relevant": ["services/checkout-service"], "facts": ["800 ms"]}
+{"id": "q05", "kind": "paraphrase", "question": "How long can a shopper hold items in their basket before the units go back on sale?", "relevant": ["services/inventory-service"], "facts": ["15 minutes"]}
+{"id": "q06", "kind": "paraphrase", "question": "How often is the fraud model retrained?", "relevant": ["services/risk-engine"], "facts": ["Monday"]}
+{"id": "q07", "kind": "paraphrase", "question": "What happens to expensive purchases when fraud detection is unavailable?", "relevant": ["services/risk-engine"], "facts": ["manual review"]}
+{"id": "q08", "kind": "paraphrase", "question": "How long does a sign-in credential stay valid before it has to be refreshed?", "relevant": ["services/auth-service"], "facts": ["15 minutes"]}
+{"id": "q09", "kind": "lexical", "question": "How many failed login attempts lock a customer account?", "relevant": ["services/auth-service"], "facts": ["Five"]}
+{"id": "q10", "kind": "paraphrase", "question": "Can we push new code to production during Thanksgiving week?", "relevant": ["policies/deployment-policy"], "facts": ["November 20"]}
+{"id": "q11", "kind": "lexical", "question": "How long must a canary run before full rollout?", "relevant": ["policies/deployment-policy"], "facts": ["30 minutes"]}
+{"id": "q12", "kind": "paraphrase", "question": "When should a bad release be reverted automatically?", "relevant": ["policies/deployment-policy"], "facts": ["1%"]}
+{"id": "q13", "kind": "paraphrase", "question": "How quickly must the person running a major outage respond to the page?", "relevant": ["policies/incident-severity"], "facts": ["5 minutes"]}
+{"id": "q14", "kind": "lexical", "question": "When is a postmortem due for a SEV2 incident?", "relevant": ["policies/incident-severity"], "facts": ["5 business days"]}
+{"id": "q15", "kind": "paraphrase", "question": "What should the write-up after an outage contain?", "relevant": ["guides/postmortem-template"], "facts": ["root cause"]}
+{"id": "q16", "kind": "paraphrase", "question": "Who gets notified if the on-call engineer ignores an alert?", "relevant": ["policies/on-call"], "facts": ["secondary"]}
+{"id": "q17", "kind": "lexical", "question": "When do on-call rotations hand off?", "relevant": ["policies/on-call"], "facts": ["Mondays at 10:00"]}
+{"id": "q18", "kind": "paraphrase", "question": "How long do we keep application logs around?", "relevant": ["policies/data-retention"], "facts": ["30 days"]}
+{"id": "q19", "kind": "paraphrase", "question": "Do we save customers' credit card numbers?", "relevant": ["policies/data-retention"], "facts": ["never stored"]}
+{"id": "q20", "kind": "lexical", "question": "What threshold triggers the Kafka consumer lag alert?", "relevant": ["runbooks/kafka-consumer-lag"], "facts": ["10,000"]}
+{"id": "q21", "kind": "paraphrase", "question": "We added more worker pods but the queue backlog is not shrinking. Why?", "relevant": ["runbooks/kafka-consumer-lag"], "facts": ["partition"]}
+{"id": "q22", "kind": "paraphrase", "question": "How do we guarantee an event goes out exactly when the database write commits?", "relevant": ["architecture/event-driven-architecture"], "facts": ["outbox"]}
+{"id": "q23", "kind": "paraphrase", "question": "How do we stop lots of cached entries from expiring at the same instant?", "relevant": ["architecture/caching-strategy"], "facts": ["jitter"]}
+{"id": "q24", "kind": "lexical", "question": "What is the TTL for cached prices?", "relevant": ["architecture/caching-strategy"], "facts": ["60 seconds"]}
+{"id": "q25", "kind": "paraphrase", "question": "What does a client receive when it is sending too many API calls?", "relevant": ["architecture/rate-limiting"], "facts": ["429"]}
+{"id": "q26", "kind": "lexical", "question": "When is the product search index rebuilt?", "relevant": ["services/search-service"], "facts": ["02:00 UTC"]}
+{"id": "q27", "kind": "paraphrase", "question": "How early are the mTLS certs renewed before they run out?", "relevant": ["runbooks/certificate-rotation"], "facts": ["30 days"]}
+{"id": "q28", "kind": "lexical", "question": "What is the per-tenant rate limit for the Notification Service?", "relevant": ["services/notification-service"], "facts": ["50 messages per second"]}
+{"id": "q29", "kind": "paraphrase", "question": "What happens to text messages when the SMS vendor is down?", "relevant": ["services/notification-service"], "facts": ["email"]}
+{"id": "q30", "kind": "paraphrase", "question": "How much unreliability is a service allowed?", "relevant": ["guides/glossary", "policies/error-budget-policy"], "facts": ["100% minus"]}
+{"id": "q31", "kind": "paraphrase", "question": "What happens when a team burns through its entire error budget?", "relevant": ["policies/error-budget-policy"], "facts": ["feature launches"]}
+{"id": "q32", "kind": "multi_hop", "question": "Who leads the team that owns the Risk Engine?", "relevant": ["services/risk-engine", "teams/team-directory"], "facts": ["Priya Raman"]}
+{"id": "q33", "kind": "multi_hop", "question": "Which Slack channel should I use for the service that returns INV-409?", "relevant": ["services/inventory-service", "teams/team-directory"], "facts": ["#fulfillment-platform"]}
+{"id": "q34", "kind": "multi_hop", "question": "Who leads the team responsible for fraud scoring?", "relevant": ["services/risk-engine", "teams/team-directory"], "facts": ["Priya Raman"]}
+{"id": "q35", "kind": "multi_hop", "question": "PG-503 errors are spiking. Which feature flag do I enable, and what severity is it if 8% of checkouts fail?", "relevant": ["runbooks/payments-processor-outage", "policies/incident-severity"], "facts": ["payments.failover.enabled", "SEV1"]}
+{"id": "q36", "kind": "multi_hop", "question": "What is the Payments Gateway availability SLO and how is its error budget defined?", "relevant": ["services/payments-gateway", "policies/error-budget-policy"], "facts": ["99.99%", "100% minus"]}
+{"id": "q37", "kind": "multi_hop", "question": "Checkout is slow. Which dependency should I check first, and what is its latency SLO?", "relevant": ["runbooks/checkout-latency", "services/risk-engine"], "facts": ["Risk Engine", "120 ms"]}
+{"id": "q38", "kind": "multi_hop", "question": "Which pager rotation covers the team that owns the Auth Service?", "relevant": ["services/auth-service", "teams/team-directory"], "facts": ["identity-primary"]}
+{"id": "q39", "kind": "multi_hop", "question": "Who leads the team that owns the service publishing to inventory.reserved?", "relevant": ["services/inventory-service", "teams/team-directory"], "facts": ["Kwame Mensah"]}
+{"id": "q40", "kind": "multi_hop", "question": "Can I deploy during the peak-season freeze to fix a SEV1, and who must approve it?", "relevant": ["policies/deployment-policy"], "facts": ["SRE lead"]}
